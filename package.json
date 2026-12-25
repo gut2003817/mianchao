@@ -1,0 +1,26 @@
+{
+  "name": "miancao",
+  "version": "0.2.0",
+  "private": true,
+  "description": "免抄：從一疊發票到可以交出去的報帳資料",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "miancao": "bin/miancao.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node tools/build.mjs"
+  },
+  "dependencies": {
+    "jsqr": "1.4.0",
+    "zxing-wasm": "3.1.9"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "qrcode": "1.5.4"
+  }
+}

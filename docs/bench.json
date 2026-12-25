@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-24",
+  "images": 180,
+  "engines": {
+    "zxing": {
+      "invoices": 204,
+      "header": 187,
+      "full": 187,
+      "wrongNumbers": 0,
+      "medianMs": 23,
+      "maxMs": 1016,
+      "byCondition": {
+        "清楚正拍": {
+          "detail": "原圖",
+          "invoices": 12,
+          "header": 12,
+          "full": 12
+        },
+        "小角度旋轉": {
+          "detail": "正負 5 到 20 度",
+          "invoices": 12,
+          "header": 12,
+          "full": 12
+        },
+        "大角度旋轉": {
+          "detail": "40 到 320 度",
+          "invoices": 12,
+          "header": 12,
+          "full": 12
+        },
+        "輕微透視": {
+          "detail": "上緣縮 10%",
+          "invoices": 12,
+          "header": 12,
+          "full": 12
+        },
+        "明顯透視": {
+          "detail": "上緣縮 22%",
+          "invoices": 12,
+          "header": 12,
+          "full": 12
+        },
+        "輕微失焦": {
+          "detail": "高斯模糊 0.12 公釐",
+          "invoices": 12,
+          "header": 12,
+          "full": 12
+        },
+        "明顯失焦": {
+          "detail": "高斯模糊 0.22 公釐",
+          "invoices": 12,
+          "header": 7,
+          "full": 7
+        },
+        "手震": {
+          "detail": "水平晃動 0.5 公釐",
+          "invoices": 12,
+          "header": 12,
+          "full": 12
+        },
+        "陰影": {
+          "detail": "最暗處剩 40% 亮度",
+          "invoices": 12,
+          "header": 12,
+          "full": 12
+        },
+        "感熱紙褪色": {
+          "detail": "對比剩 35%",
+          "invoices": 12,
+          "header": 12,
+          "full": 12
+        },
+        "低解析度": {
+          "detail": "每公釐 4 像素",
+          "invoices": 12,
+          "header": 12,
+          "full": 12
+        },
+        "極低解析度": {
+          "detail": "每公釐 2.8 像素",
+          "invoices": 12,
+          "header": 4,
+          "full": 4
+        },
+        "重度 JPEG 壓縮": {
+          "detail": "每公釐 6 像素，品質 15",
+          "invoices": 12,
+          "header": 12,
+          "full": 12
+        },
+        "綜合惡劣": {
+          "detail": "旋轉、透視、陰影、模糊、雜訊、每公釐 6 像素",
+          "invoices": 12,
+          "header": 8,
+          "full": 8
+        },
+        "一張照片多張發票": {
+          "detail": "2 到 4 張並排，每公釐 7 像素",
+          "invoices": 36,
+          "header": 36,
+          "full": 36
+        }
+      }
+    },
+    "jsqr": {
+      "invoices": 67,
+      "header": 56,
+      "full": 54,
+      "wrongNumbers": 0,
+      "medianMs": 449,
+      "maxMs": 9082,
+      "byCondition": {
+        "清楚正拍": {
+          "detail": "原圖",
+          "invoices": 4,
+          "header": 4,
+          "full": 4
+        },
+        "小角度旋轉": {
+          "detail": "正負 5 到 20 度",
+          "invoices": 4,
+          "header": 4,
+          "full": 4
+        },
+        "大角度旋轉": {
+          "detail": "40 到 320 度",
+          "invoices": 4,
+          "header": 4,
+          "full": 4
+        },
+        "輕微透視": {
+          "detail": "上緣縮 10%",
+          "invoices": 4,
+          "header": 4,
+          "full": 4
+        },
+        "明顯透視": {
+          "detail": "上緣縮 22%",
+          "invoices": 4,
+          "header": 4,
+          "full": 4
+        },
+        "輕微失焦": {
+          "detail": "高斯模糊 0.12 公釐",
+          "invoices": 4,
+          "header": 4,
+          "full": 4
+        },
+        "明顯失焦": {
+          "detail": "高斯模糊 0.22 公釐",
+          "invoices": 4,
+          "header": 2,
+          "full": 2
+        },
+        "手震": {
+          "detail": "水平晃動 0.5 公釐",
+          "invoices": 4,
+          "header": 4,
+          "full": 4
+        },
+        "陰影": {
+          "detail": "最暗處剩 40% 亮度",
+          "invoices": 4,
+          "header": 4,
+          "full": 4
+        },
+        "感熱紙褪色": {
+          "detail": "對比剩 35%",
+          "invoices": 4,
+          "header": 4,
+          "full": 4
+        },
+        "低解析度": {
+          "detail": "每公釐 4 像素",
+          "invoices": 4,
+          "header": 4,
+          "full": 4
+        },
+        "極低解析度": {
+          "detail": "每公釐 2.8 像素",
+          "invoices": 4,
+          "header": 1,
+          "full": 1
+        },
+        "重度 JPEG 壓縮": {
+          "detail": "每公釐 6 像素，品質 15",
+          "invoices": 4,
+          "header": 4,
+          "full": 4
+        },
+        "綜合惡劣": {
+          "detail": "旋轉、透視、陰影、模糊、雜訊、每公釐 6 像素",
+          "invoices": 4,
+          "header": 2,
+          "full": 2
+        },
+        "一張照片多張發票": {
+          "detail": "2 到 4 張並排，每公釐 7 像素",
+          "invoices": 11,
+          "header": 7,
+          "full": 5
+        }
+      }
+    }
+  },
+  "chrome": "159.0.8154.112"
+}

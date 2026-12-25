@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 'self' 是給 Claude artifact 的雲端能力用的，原因見 README「安全設定」。其他網域一律連不出去。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>免抄</title>
+<meta name="claude:search" content="讀電子發票 QR 碼的報帳工具。把發票照片變成清單，挑出重複、漏打統編和日期不對的單據，記計畫各科目的預算，最後印出報帳總表和黏貼頁，或匯出 Excel。畫面像一張剛印出來的收據。">
+<meta name="description" content="從一疊發票到可以交出去的報帳資料。讀 QR 碼、查重複、記預算、印黏貼頁。照片不存也不上傳。">
+<!-- STYLE -->
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>免抄</h1>
+    <p>一疊發票，整理到可以交出去。</p>
+  </div>
+  <p id="privacy" class="soft privacy">照片不存也不上傳。</p>
+</header>
+
+<div class="bar">
+  <nav id="tabs" aria-label="主要畫面">
+    <button data-view="batch">這一批</button>
+    <button data-view="budget">計畫預算</button>
+    <button data-view="history">歷次</button>
+    <button data-view="print">列印</button>
+  </nav>
+  <div class="pickers">
+    <label><span>計畫</span><select id="pick-project"></select></label>
+    <label><span>批次</span><select id="pick-batch"></select></label>
+  </div>
+</div>
+
+<div class="notices">
+  <p id="status" class="status" role="status"></p>
+  <div id="demo" class="demo" hidden>
+    <p><b>現在看到的是虛構範例。</b>加入自己的單據後，範例會自動清掉。</p>
+    <button id="try-photo">用測試樣張試拍照流程</button>
+  </div>
+</div>
+
+<main id="view-batch" class="split">
+  <section aria-label="單據">
+    <div class="batch-head">
+      <div class="field"><label for="batch-name">這一批的名稱</label><input id="batch-name" data-edit autocomplete="off"></div>
+      <div id="batch-actions" class="actions"></div>
+    </div>
+
+    <div id="drop" class="drop">
+      <div>
+        <h2>把發票照片拖進來</h2>
+        <p class="soft">可以一次很多張，一張照片裡有好幾張發票也行。</p>
+      </div>
+      <div class="actions">
+        <label class="button main">選照片<input id="photos" type="file" accept="image/*" multiple></label>
+        <label class="button">用相機拍<input id="camera" type="file" accept="image/*" capture="environment"></label>
+        <button id="paste-open" aria-expanded="false" aria-controls="paste-panel">貼 QR 文字</button>
+      </div>
+      <div id="paste-panel" hidden>
+        <label for="paste-text">一行放一個 QR 的內容，右邊那個接在左邊的下一行</label>
+        <textarea id="paste-text" rows="4" spellcheck="false"></textarea>
+        <button id="paste-add" class="main">加入清單</button>
+      </div>
+      <div class="by-hand">
+        <p>沒有 QR 的，自己填</p>
+        <div id="kinds" class="actions"></div>
+      </div>
+    </div>
+
+    <div id="failures" class="failures" hidden>
+      <h2>這些沒讀成功</h2>
+      <ul id="failure-list"></ul>
+    </div>
+
+    <div class="list-head">
+      <h2>單據清單</h2>
+      <div><button id="apply-all" class="quiet" hidden></button><button id="undo" class="quiet">復原</button><button id="redo" class="quiet">重做</button></div>
+    </div>
+    <ol id="list" class="list"></ol>
+    <div id="pager" class="pager" hidden>
+      <button id="page-prev">上一頁</button><span id="page-text"></span><button id="page-next">下一頁</button>
+    </div>
+    <p id="empty" class="empty" hidden>這一批還沒有單據。選幾張照片就能開始。</p>
+  </section>
+
+  <aside aria-label="合計與匯出">
+    <div class="slip">
+      <div class="slip-in">
+        <p class="soft">這一批合計（元）</p>
+        <p id="total" class="total">0</p>
+        <div id="stamp" class="stamp" hidden></div>
+        <dl id="slip-lines"></dl>
+        <p id="slip-note" class="soft"></p>
+      </div>
+    </div>
+    <div class="export">
+      <button id="to-print" class="main">印報帳包</button>
+      <div class="pair"><button id="xlsx">下載 Excel</button><button id="copy">複製到試算表</button></div>
+      <div class="pair"><button id="download" class="quiet">下載 CSV</button><button id="copy-csv" class="quiet">複製 CSV</button></div>
+      <textarea id="manual-copy" hidden readonly rows="5" aria-label="匯出內容"></textarea>
+    </div>
+    <div>
+      <h2 class="small">計畫還剩多少</h2>
+      <div id="meters" class="meters"></div>
+    </div>
+    <div class="reminder">
+      <p id="limits"></p>
+      <p>能不能報、要附什麼，以你們學校或單位的主計規定為準。</p>
+    </div>
+  </aside>
+</main>
+
+<main id="view-budget" hidden></main>
+<main id="view-history" hidden></main>
+
+<main id="view-print" hidden>
+  <div class="print-tools">
+    <div class="edit">
+      <div class="field"><label for="print-unit">單位名稱，可以空白</label><input id="print-unit" data-edit autocomplete="off"></div>
+      <div class="field"><label for="print-size">一頁貼幾張</label>
+        <select id="print-size"><option value="1">1 張，適合長的明細</option><option value="2">2 張，比較省紙</option></select></div>
+      <div class="field wide"><label for="print-signers">簽核欄位，用頓號隔開，空白就不印</label><input id="print-signers" data-edit autocomplete="off"></div>
+    </div>
+    <p id="print-warning" class="warn-text" hidden></p>
+    <div class="actions">
+      <button id="print-file" class="main">下載列印檔</button>
+      <button id="print-now" hidden>直接列印</button>
+    </div>
+    <p class="soft">列印檔是一個網頁。存下來後用瀏覽器打開，再按裡面的列印。</p>
+    <p class="soft">這不是官方表格。格式以你們學校主計單位為準。</p>
+  </div>
+  <div id="preview" class="preview"></div>
+</main>
+
+<footer>
+  <section class="storage" aria-label="資料存在哪">
+    <h2>資料存在哪</h2>
+    <p id="saved"></p>
+    <p id="cloud"></p>
+    <div class="actions">
+      <button id="sync-toggle" hidden></button>
+      <button id="backup">下載備份檔</button>
+      <label class="button">讀回備份檔<input id="restore" type="file" accept=".json,application/json"></label>
+    </div>
+    <div class="actions">
+      <button id="clear" class="danger">清除這台的資料</button>
+      <button id="clear-cloud" class="danger" hidden>連雲端一起刪除</button>
+    </div>
+  </section>
+  <details>
+    <summary>使用的開放原始碼與授權</summary>
+    <pre id="licenses"><!-- LICENSES --></pre>
+  </details>
+</footer>
+<!-- SCRIPT -->
+</body>
+</html>
