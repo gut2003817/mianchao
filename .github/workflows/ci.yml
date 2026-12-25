@@ -12,8 +12,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # 測試會用 openpyxl 打開匯出的 Excel，沒裝就跳過那一項
-      - run: python3 -m pip install --user --break-system-packages openpyxl==3.1.5
+      # 測試會用 openpyxl 打開匯出的 Excel，沒裝就跳過那一項。測試用隔離模式執行 Python，所以不能裝在使用者目錄
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install openpyxl==3.1.5
       - run: npm test
       - run: npm run build
       - run: git diff --exit-code dist

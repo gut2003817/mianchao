@@ -141,7 +141,7 @@ test('xlsx：欄名、CRC，以及控制字元不會弄壞檔案', () => {
   assert.ok(text.includes('x\ufffd&lt;&amp;&gt;') && !text.includes('\u0008x'));
 });
 
-const hasOpenpyxl = spawnSync('python3', ['-c', 'import openpyxl']).status === 0;
+const hasOpenpyxl = spawnSync('python3', ['-I', '-c', 'import openpyxl']).status === 0;
 test('xlsx：用 openpyxl 打開，統編不掉 0，金額是數字，惡意品名不是公式', { skip: !hasOpenpyxl && '沒有 openpyxl' }, () => {
   const records = [
     record({ number: 'ZZ10000001', seller: '00000873', buyer: '00001649', summary: '=1+1', category: '雜支', sales: 95 }),
